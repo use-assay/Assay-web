@@ -1,0 +1,20 @@
+{
+  "name": "assay-web",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "snapshot": "node scripts/snapshot.ts",
+    "build": "node scripts/build.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@stellar/stellar-base": "15.0.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

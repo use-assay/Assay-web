@@ -46,7 +46,8 @@ outside request is that button's.
 - It lists the assets Assay chose. The contract cannot list its own records.
 - The contract is on the test network, which can be reset. The assets are on the public
   network.
-- The snapshot is refreshed by hand.
+- The published site reads the registry again once a day. The snapshot in this repository is only
+  updated by hand.
 - The button confirms that the record has not changed. Whether the record is *right* takes a
   new scan, and each page shows the command for that.
 

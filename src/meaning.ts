@@ -6,7 +6,7 @@ import type { Attestation } from "./registry.ts";
 export const SEVERITY = ["clear", "low", "medium", "high", "critical"] as const;
 
 export const POWERS = [
-  { bit: 1, short: "Approve", text: "decide who may hold it" },
+  { bit: 1, short: "Approve", text: "decide who may hold the asset" },
   { bit: 2, short: "Freeze", text: "freeze a balance you already hold" },
   { bit: 4, short: "Take back", text: "take a balance back without your signature" },
 ] as const;
@@ -38,7 +38,7 @@ export function headline(a: Attestation): string {
   const can = held.length === 0
     ? "The issuer held no special power over holders."
     : `The issuer could ${list(held)}.`;
-  return flagged(a) ? `${can} A curated source had flagged the issuer.` : can;
+  return flagged(a) ? `${can} A list that Assay consults had named the issuer or its website as malicious.` : can;
 }
 
 function list(items: string[]): string {
@@ -53,7 +53,7 @@ export function notes(a: Attestation): string[] {
     out.push(
       `Its powers alone would make this ${SEVERITY[base]}. The recorded level is higher` +
       (flagged(a)
-        ? " because a curated source flagged the issuer."
+        ? " because the issuer was flagged."
         : ", and the record does not say why."),
     );
   } else if (a.severity < base) {
